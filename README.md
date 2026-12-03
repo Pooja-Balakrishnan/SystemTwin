@@ -10,12 +10,17 @@
 
 ---
 
-## 👥 Equal Two-Person Development Team
+## 🏗️ Project Architecture
 
-| Team Member | Role & Track | GitHub Profile | Email | Primary Branch | Key Modules |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Member 1: Pooja Balakrishnan** | **Simulation & Systems Engineering** | [@Pooja-Balakrishnan](https://github.com/Pooja-Balakrishnan) | `poojakrishnan0204@gmail.com` | `feature/simulation-engine` | `model/`, `engine/`, `events/`, `graph/`, `plugin/`, `SimulationService`, `SystemService`, `ReplayService` |
-| **Member 2: Prisha** | **Desktop Application & Analytics** | [@Prisha0201](https://github.com/Prisha0201) | `prishasathish0201@gmail.com` | `feature/desktop-analytics` | `ui/`, `repository/`, `analysis/`, `report/`, `benchmark/`, `HistoryService`, `MonitoringService`, `TemplateService`, `ReportService`, `ScenarioValidator.kt` |
+SystemTwin is organized into a set of cooperating modules:
+
+- **Model and plugins** define systems, components, sensors, and extensible component types.
+- **Simulation engine and event bus** generate telemetry, schedule simulation ticks, record events, and inject failures.
+- **Dependency graph** analyzes system topology, criticality, and cascading failures.
+- **Analytics** detect statistical and threshold-based anomalies and estimate their root causes.
+- **Services and repositories** coordinate simulations, replay, monitoring, reporting, and SQLite persistence.
+- **JavaFX desktop application** provides dashboards, system building, simulation controls, history, and analysis views.
+- **Reports and templates** provide CSV/Markdown exports and example system configurations.
 
 ---
 
@@ -63,18 +68,7 @@ mvn clean javafx:run
 ```bash
 mvn clean test
 ```
-*Executes all 27 unit tests across Graph, Engine, Plugins, Repositories, Anomaly Detectors, and Kotlin ScenarioValidator.*
-
----
-
-## 🌿 Git Collaboration & Branching Strategy
-
-This project follows a strict collaborative feature-branch workflow:
-- `main` — Production-ready integrated application.
-- `feature/simulation-engine` — Member 1 (Pooja Balakrishnan).
-- `feature/desktop-analytics` — Member 2 (Prisha).
-
-Changes are merged into `main` after running unit tests and coordinating shared interface contracts (`pom.xml`, `SpringConfig.java`, `schema.sql`, `model/`).
+*Runs the Java and Kotlin test suites covering graph algorithms, simulation, plugins, persistence, anomaly detection, integration, and scenario validation.*
 
 ---
 
@@ -86,17 +80,3 @@ Changes are merged into `main` after running unit tests and coordinating shared 
 - 🏭 [Industrial Manufacturing Template](examples/industrial-system/system.json)
 - ☁️ [Cloud Data Center Template](examples/data-center/system.json)
 - 🔬 [Biosafety Laboratory Template](examples/laboratory-system/system.json)
-
----
-
-## 💼 Internship Interview Guide
-
-### Member 1 (Pooja Balakrishnan) — Talking Points
-- **Graph Algorithms & Concurrency**: Explain how level-order BFS traverses downstream dependents for cascading failure propagation, and how Kahn's algorithm verifies topological ordering.
-- **Simulation Scheduling**: Discuss the decoupling of the multi-threaded simulation ticker from the JavaFX UI rendering loop.
-- **Deterministic Replay**: Explain how sequence numbers and seeded PRNG ensure 100% reproducible fault scenarios.
-
-### Member 2 (Prisha) — Talking Points
-- **Statistical Engineering**: Explain Welford's algorithm and rolling Z-score calculation ($Z = \frac{|x - \mu|}{\sigma}$), precision/recall/F1 metrics, and false positive mitigation.
-- **Data Persistence**: Describe JDBC batch commit transactions achieving >10,000 sensor readings/sec in SQLite.
-- **Root-Cause Analysis**: Detail how topological reachability coverage is blended with temporal anomaly ordering to pinpoint origin components.
